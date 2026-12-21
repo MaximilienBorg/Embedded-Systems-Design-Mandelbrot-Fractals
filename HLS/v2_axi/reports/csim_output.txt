@@ -1,0 +1,16 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch GCC as the compiler.
+   Compiling ../../../../../v2_axi/tb_mandelbrot.cpp in debug mode
+   Compiling ../../../../../v2_axi/mandelbrot.cpp in debug mode
+   Generating csim.exe
+Reference lue dans : golden_320x240_100.txt
+Valeur de retour      : 0 (attendu 0)
+Mots recus sur le flux: 76800 (attendu 76800)
+Erreurs de TLAST      : 0
+Somme des iterations  : 1962332 (Python : 1962332)
+Pixels non echappes   : 16396 (Python : 16396)
+Cas invalide          : retour 1, flux vide : oui
+*** TEST PASSED : resultat identique au Python (0 ecart sur 76800 pixels) ***
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 76800
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

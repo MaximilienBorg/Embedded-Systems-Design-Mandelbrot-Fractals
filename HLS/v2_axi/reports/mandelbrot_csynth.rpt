@@ -1,0 +1,236 @@
+
+
+================================================================
+== Vitis HLS Report for 'mandelbrot'
+================================================================
+* Date:           Wed Dec  9 15:18:36 2026
+
+* Version:        2023.2 (Build 4023990 on Oct 11 2023)
+* Project:        mandelbrot
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.297 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+-----------+-----------+-----------+-----+-----------+---------+
+    |   Latency (cycles)  |   Latency (absolute)  |     Interval    | Pipeline|
+    |   min   |    max    |    min    |    max    | min |    max    |   Type  |
+    +---------+-----------+-----------+-----------+-----+-----------+---------+
+    |        1|  278630468|  10.000 ns|  2.786 sec|    2|  278630469|       no|
+    +---------+-----------+-----------+-----------+-----+-----------+---------+
+
+    + Detail: 
+        * Instance: 
+        +------------------------------------------+-------------------------------+---------+---------+----------+-----------+-----+------+---------+
+        |                                          |                               |  Latency (cycles) |  Latency (absolute)  |  Interval  | Pipeline|
+        |                 Instance                 |             Module            |   min   |   max   |    min   |    max    | min |  max |   Type  |
+        +------------------------------------------+-------------------------------+---------+---------+----------+-----------+-----+------+---------+
+        |grp_mandelbrot_Pipeline_ITER_LOOP_fu_195  |mandelbrot_Pipeline_ITER_LOOP  |       38|     3602|  0.380 us|  36.020 us|   38|  3602|       no|
+        +------------------------------------------+-------------------------------+---------+---------+----------+-----------+-----+------+---------+
+
+        * Loop: 
+        +---------------------+---------+-----------+-----------+-----------+-----------+-------+----------+
+        |                     |   Latency (cycles)  | Iteration |  Initiation Interval  |  Trip |          |
+        |      Loop Name      |   min   |    max    |  Latency  |  achieved |   target  | Count | Pipelined|
+        +---------------------+---------+-----------+-----------+-----------+-----------+-------+----------+
+        |- ROW_LOOP_COL_LOOP  |  4915200|  278630400|  64 ~ 3628|          -|          -|  76800|        no|
+        +---------------------+---------+-----------+-----------+-----------+-----------+-------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    698|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        0|   43|    3561|   5411|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       -|    714|    -|
+|Register         |        -|    -|    1530|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|   43|    5091|   6823|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|   19|       4|     12|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +------------------------------------------+------------------------------------+---------+----+------+------+-----+
+    |                 Instance                 |               Module               | BRAM_18K| DSP|  FF  |  LUT | URAM|
+    +------------------------------------------+------------------------------------+---------+----+------+------+-----+
+    |control_s_axi_U                           |control_s_axi                       |        0|   0|   462|   808|    0|
+    |dadddsub_64ns_64ns_64_7_full_dsp_1_U13    |dadddsub_64ns_64ns_64_7_full_dsp_1  |        0|   3|   630|  1141|    0|
+    |dadddsub_64ns_64ns_64_7_full_dsp_1_U14    |dadddsub_64ns_64ns_64_7_full_dsp_1  |        0|   3|   630|  1141|    0|
+    |ddiv_64ns_64ns_64_59_no_dsp_1_U16         |ddiv_64ns_64ns_64_59_no_dsp_1       |        0|   0|     0|     0|    0|
+    |ddiv_64ns_64ns_64_59_no_dsp_1_U17         |ddiv_64ns_64ns_64_59_no_dsp_1       |        0|   0|     0|     0|    0|
+    |dmul_64ns_64ns_64_7_max_dsp_1_U15         |dmul_64ns_64ns_64_7_max_dsp_1       |        0|  11|   342|   586|    0|
+    |grp_mandelbrot_Pipeline_ITER_LOOP_fu_195  |mandelbrot_Pipeline_ITER_LOOP       |        0|  22|  1332|  1685|    0|
+    |mul_32ns_32ns_64_2_1_U20                  |mul_32ns_32ns_64_2_1                |        0|   4|   165|    50|    0|
+    |sitodp_32ns_64_6_no_dsp_1_U18             |sitodp_32ns_64_6_no_dsp_1           |        0|   0|     0|     0|    0|
+    |sitodp_32ns_64_6_no_dsp_1_U19             |sitodp_32ns_64_6_no_dsp_1           |        0|   0|     0|     0|    0|
+    +------------------------------------------+------------------------------------+---------+----+------+------+-----+
+    |Total                                     |                                    |        0|  43|  3561|  5411|    0|
+    +------------------------------------------+------------------------------------+---------+----+------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-------------------------+----------+----+---+----+------------+------------+
+    |      Variable Name      | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-------------------------+----------+----+---+----+------------+------------+
+    |add_ln35_fu_300_p2       |         +|   0|  0|  39|          32|           2|
+    |add_ln36_fu_309_p2       |         +|   0|  0|  39|          32|           2|
+    |add_ln39_1_fu_378_p2     |         +|   0|  0|  38|          31|           1|
+    |add_ln39_fu_361_p2       |         +|   0|  0|  71|          64|           1|
+    |x_3_fu_435_p2            |         +|   0|  0|  38|          31|           1|
+    |pix_last_fu_415_p2       |       and|   0|  0|   2|           1|           1|
+    |cmp364_fu_397_p2         |      icmp|   0|  0|  38|          31|          31|
+    |cmp36_mid1_fu_392_p2     |      icmp|   0|  0|  38|          31|          31|
+    |icmp_ln32_1_fu_276_p2    |      icmp|   0|  0|  38|          31|           1|
+    |icmp_ln32_2_fu_282_p2    |      icmp|   0|  0|  39|          32|           1|
+    |icmp_ln32_fu_260_p2      |      icmp|   0|  0|  38|          31|           1|
+    |icmp_ln39_fu_356_p2      |      icmp|   0|  0|  71|          64|          64|
+    |icmp_ln44_fu_351_p2      |      icmp|   0|  0|  39|          32|          32|
+    |icmp_ln69_fu_410_p2      |      icmp|   0|  0|  38|          31|          31|
+    |or_ln32_1_fu_294_p2      |        or|   0|  0|   2|           1|           1|
+    |or_ln32_fu_288_p2        |        or|   0|  0|   2|           1|           1|
+    |select_ln39_1_fu_384_p3  |    select|   0|  0|  31|           1|          31|
+    |select_ln39_2_fu_402_p3  |    select|   0|  0|   2|           1|           1|
+    |select_ln39_fu_370_p3    |    select|   0|  0|  31|           1|           1|
+    |select_ln46_fu_445_p3    |    select|   0|  0|  64|           1|           1|
+    +-------------------------+----------+----+---+----+------------+------------+
+    |Total                    |          |   0|  0| 698|         480|         236|
+    +-------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +------------------------+-----+-----------+-----+-----------+
+    |          Name          | LUT | Input Size| Bits| Total Bits|
+    +------------------------+-----+-----------+-----+-----------+
+    |ap_NS_fsm               |  476|         95|    1|         95|
+    |grp_fu_203_ce           |    9|          2|    1|          2|
+    |grp_fu_203_opcode       |   20|          4|    2|          8|
+    |grp_fu_203_p0           |   25|          5|   64|        320|
+    |grp_fu_203_p1           |   20|          4|   64|        256|
+    |grp_fu_207_ce           |    9|          2|    1|          2|
+    |grp_fu_207_opcode       |   14|          3|    2|          6|
+    |grp_fu_207_p0           |   14|          3|   64|        192|
+    |grp_fu_207_p1           |   14|          3|   64|        192|
+    |grp_fu_211_ce           |    9|          2|    1|          2|
+    |grp_fu_211_p0           |   20|          4|   64|        256|
+    |grp_fu_211_p1           |   20|          4|   64|        256|
+    |grp_fu_223_p0           |   14|          3|   32|         96|
+    |grp_fu_226_p0           |   14|          3|   32|         96|
+    |indvar_flatten_fu_118   |    9|          2|   64|        128|
+    |out_stream_TDATA_blk_n  |    9|          2|    1|          2|
+    |x_fu_110                |    9|          2|   31|         62|
+    |y_fu_114                |    9|          2|   31|         62|
+    +------------------------+-----+-----------+-----+-----------+
+    |Total                   |  714|        145|  583|       2033|
+    +------------------------+-----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------------------------------------+----+----+-----+-----------+
+    |                          Name                         | FF | LUT| Bits| Const Bits|
+    +-------------------------------------------------------+----+----+-----+-----------+
+    |add_ln35_reg_533                                       |  32|   0|   32|          0|
+    |add_ln36_reg_543                                       |  32|   0|   32|          0|
+    |ap_CS_fsm                                              |  94|   0|   94|          0|
+    |c_im_mid2_v_reg_622                                    |  64|   0|   64|          0|
+    |c_re_reg_632                                           |  64|   0|   64|          0|
+    |grp_mandelbrot_Pipeline_ITER_LOOP_fu_195_ap_start_reg  |   1|   0|    1|          0|
+    |height_read_reg_490                                    |  32|   0|   32|          0|
+    |icmp_ln44_reg_589                                      |   1|   0|    1|          0|
+    |im_end_read_reg_464                                    |  64|   0|   64|          0|
+    |im_start_read_reg_469                                  |  64|   0|   64|          0|
+    |im_step_reg_574                                        |  64|   0|   64|          0|
+    |indvar_flatten_fu_118                                  |  64|   0|   64|          0|
+    |iterations_2_loc_fu_106                                |  31|   0|   31|          0|
+    |max_iter_read_reg_485                                  |  32|   0|   32|          0|
+    |mul1_reg_627                                           |  64|   0|   64|          0|
+    |mul_ln35_reg_579                                       |  64|   0|   64|          0|
+    |pix_last_reg_607                                       |   1|   0|    1|          0|
+    |re_end_read_reg_475                                    |  64|   0|   64|          0|
+    |re_start_read_reg_480                                  |  64|   0|   64|          0|
+    |re_step_reg_569                                        |  64|   0|   64|          0|
+    |reg_233                                                |  64|   0|   64|          0|
+    |reg_239                                                |  64|   0|   64|          0|
+    |reg_245                                                |  64|   0|   64|          0|
+    |retval_0_reg_182                                       |   1|   0|    1|          0|
+    |select_ln39_1_reg_602                                  |  31|   0|   31|          0|
+    |select_ln39_reg_597                                    |  31|   0|   31|          0|
+    |select_ln46_reg_617                                    |  64|   0|   64|          0|
+    |sub5_reg_554                                           |  64|   0|   64|          0|
+    |trunc_ln35_reg_538                                     |  31|   0|   31|          0|
+    |trunc_ln36_reg_548                                     |  31|   0|   31|          0|
+    |width_read_reg_496                                     |  32|   0|   32|          0|
+    |x_fu_110                                               |  31|   0|   31|          0|
+    |y_fu_114                                               |  31|   0|   31|          0|
+    |zext_ln44_reg_584                                      |  31|   0|   32|          1|
+    +-------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                  |1530|   0| 1531|          1|
+    +-------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+---------------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  |    Source Object    |    C Type    |
++-----------------------+-----+-----+------------+---------------------+--------------+
+|s_axi_control_AWVALID  |   in|    1|       s_axi|              control|        scalar|
+|s_axi_control_AWREADY  |  out|    1|       s_axi|              control|        scalar|
+|s_axi_control_AWADDR   |   in|    7|       s_axi|              control|        scalar|
+|s_axi_control_WVALID   |   in|    1|       s_axi|              control|        scalar|
+|s_axi_control_WREADY   |  out|    1|       s_axi|              control|        scalar|
+|s_axi_control_WDATA    |   in|   32|       s_axi|              control|        scalar|
+|s_axi_control_WSTRB    |   in|    4|       s_axi|              control|        scalar|
+|s_axi_control_ARVALID  |   in|    1|       s_axi|              control|        scalar|
+|s_axi_control_ARREADY  |  out|    1|       s_axi|              control|        scalar|
+|s_axi_control_ARADDR   |   in|    7|       s_axi|              control|        scalar|
+|s_axi_control_RVALID   |  out|    1|       s_axi|              control|        scalar|
+|s_axi_control_RREADY   |   in|    1|       s_axi|              control|        scalar|
+|s_axi_control_RDATA    |  out|   32|       s_axi|              control|        scalar|
+|s_axi_control_RRESP    |  out|    2|       s_axi|              control|        scalar|
+|s_axi_control_BVALID   |  out|    1|       s_axi|              control|        scalar|
+|s_axi_control_BREADY   |   in|    1|       s_axi|              control|        scalar|
+|s_axi_control_BRESP    |  out|    2|       s_axi|              control|        scalar|
+|ap_clk                 |   in|    1|  ap_ctrl_hs|           mandelbrot|  return value|
+|ap_rst_n               |   in|    1|  ap_ctrl_hs|           mandelbrot|  return value|
+|interrupt              |  out|    1|  ap_ctrl_hs|           mandelbrot|  return value|
+|out_stream_TDATA       |  out|   32|        axis|  out_stream_V_data_V|       pointer|
+|out_stream_TVALID      |  out|    1|        axis|  out_stream_V_last_V|       pointer|
+|out_stream_TREADY      |   in|    1|        axis|  out_stream_V_last_V|       pointer|
+|out_stream_TLAST       |  out|    1|        axis|  out_stream_V_last_V|       pointer|
+|out_stream_TKEEP       |  out|    4|        axis|  out_stream_V_keep_V|       pointer|
+|out_stream_TSTRB       |  out|    4|        axis|  out_stream_V_strb_V|       pointer|
++-----------------------+-----+-----+------------+---------------------+--------------+
+

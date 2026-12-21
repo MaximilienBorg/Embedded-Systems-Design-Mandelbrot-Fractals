@@ -1,0 +1,5 @@
+Machine : x86_64 | Python 3.14.8 | NumPy 2.5.5
+Temps (s) : 0.359 0.360 0.484 0.358 0.334 0.325 0.316 0.315 0.314 0.332
+Min 0.314 s | mediane 0.333 s | moyenne 0.350 s
+Iterations totales : 1962332 | pixels a max_iter : 16396
+Ecarts avec golden : 0 / 76800

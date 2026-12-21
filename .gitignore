@@ -1,0 +1,44 @@
+# ---- Vitis HLS : projets generes par la GUI ----
+HLS/*/proj_*/
+HLS/*/csim_result*.txt
+HLS/*/testbench/csim_result*.txt
+vitis_hls.log
+*.jou
+.Xil/
+
+# ---- Vivado : projet genere par la GUI ----
+Vivado/mandelbrot_overlay/
+Vivado/.Xil/
+vivado*.log
+vivado*.jou
+vivado_pid*.str
+*.backup.log
+*.backup.jou
+# Les resultats a rendre restent suivis :
+#   Vivado/mandelbrot.bit, mandelbrot.hwh, reports/*.rpt, project_archive.zip
+
+# ---- LaTeX : fichiers intermediaires (les PDF restent suivis) ----
+*.aux
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# ---- Python / Jupyter ----
+__pycache__/
+.ipynb_checkpoints/
+
+
+# ---- Videos (trop lourdes pour Git, a partager autrement) ----
+*.mkv
+*.mp4
+*.mov
+
+# ---- Systeme ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
